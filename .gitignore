@@ -1,0 +1,5 @@
+# NEVER commit keys, passwords, or the day secret.
+deployer-mnemonic.txt
+deployer-password.txt
+day1-secret.txt
+*.log
