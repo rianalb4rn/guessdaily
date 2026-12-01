@@ -37,4 +37,4 @@ The deployer starts each new day with `SetDay(day, secret)`.
 - `README.md`, `NOTES.md`, `DEPLOY.md` — setup, toolchain, and deploy record
 
 ## Demo video
-See `demo.mp4` in this repo (also linked in the DoraHacks submission).
+https://youtu.be/--ySm-zHwb8 (Unlisted, 55 detik; file lokal `demo.mp4`).
