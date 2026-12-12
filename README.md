@@ -7,25 +7,36 @@ keeps a leaderboard of the day's winners (fewest guesses wins). The
 deployer (owner) starts each new day with `SetDay`. The realm renders
 itself via `Render` — no separate website needed for the demo.
 
-Status: **LIVE on Onyx testnet** (1 Dec 2026, ~20:56 WIB).
-Realm: https://onyx.testnets.gno.land/r/g180rdcvad3u2ar2tnndmxx0ev72ut27zlnu3372/guessdaily
-Deploy tx `ntDdorzNLvdUpBw1BsOOfgfGhe9E4+Dah2H1smsJIOo=` @ height 1550031.
-Day 1 started (`SetDay` tx `ghJy5Xq3Ejewg9CkzsM46rhszH8Eh7fqtC/+bzwEej4=`), gameplay
-verified live: a wrong guess (hint path) then the winning guess, leaderboard
-shows the deployer with 2 guesses. Full record in `DEPLOY.md`.
+Status: **v2 LIVE on Onyx testnet** (12 Dec 2026), improved build
+replacing v1 for the Gnome Tavern resubmission.
+Realm v2: https://onyx.testnets.gno.land/r/g180rdcvad3u2ar2tnndmxx0ev72ut27zlnu3372/guessdaily2
+Deploy tx `pY9LP5QzNgcagBnHRWndGhSGp29R5syJ/h9rz2oNQx4=` @ height 1797120.
+v2 adds a waiting state before the first `SetDay`, per-player all-time
+stats (points, wins, best, streak), an all-time leaderboard, a richer
+Render board with recent-guesses feed, and clean day rollover.
+Gameplay verified live 12 Dec 2026 (wrong guess → hint, winning guess,
+leaderboard 2 guesses / +95 points). Full record in `DEPLOY-v2.md`,
+submission text in `SUBMISSION-v2.md`.
+
+v1 (original submission, 1 Dec 2026) stays live untouched:
+https://onyx.testnets.gno.land/r/g180rdcvad3u2ar2tnndmxx0ev72ut27zlnu3372/guessdaily
+(deploy tx `ntDdorzNLvdUpBw1BsOOfgfGhe9E4+Dah2H1smsJIOo=` @ height
+1550031; record in `DEPLOY.md`, text in `SUBMISSION.md`).
 The realm renders itself via `Render` on gnoweb — no separate website needed.
 
 ## Layout
 
-- `r/guessdaily/` — the realm (`guessdaily.gno`, `guessdaily_test.gno`,
-  `gnomod.toml` with module `gno.land/r/jaegyeon/guessdaily`)
+- `r/guessdaily2/` — the v2 realm (`guessdaily2.gno`,
+  `guessdaily2_test.gno`, `gnomod.toml` with module
+  `gno.land/r/g180rdcvad3u2ar2tnndmxx0ev72ut27zlnu3372/guessdaily2`)
+- `r/guessdaily/` — the v1 realm (kept for reference)
 - `NOTES.md` — toolchain, testnet details, verified commands
 
 ## Run locally
 
 ```sh
 export PATH="$HOME/.gno/bin:$PATH" GNOROOT="$HOME/.gno/src"
-cd r/guessdaily
+cd r/guessdaily2
 gno fmt ./... && gno lint ./... && gno test ./...
 gnodev .   # local chain + gnoweb at http://localhost:8888
 ```
